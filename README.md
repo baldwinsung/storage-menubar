@@ -1,8 +1,8 @@
+<p align="center">
+  <img src="screenshots/banner.png" alt="StorageMenuBar: How full is your Mac? One glance at the menu bar." width="100%">
+</p>
+
 <div align="center">
-
-# 💽 StorageMenuBar
-
-**How full is your Mac? One glance at the menu bar.**
 
 [![Release](https://img.shields.io/github/v/release/baldwinsung/storage-menubar?color=2f6fde)](https://github.com/baldwinsung/storage-menubar/releases/latest)
 [![Build](https://github.com/baldwinsung/storage-menubar/actions/workflows/build.yml/badge.svg)](https://github.com/baldwinsung/storage-menubar/actions/workflows/build.yml)
