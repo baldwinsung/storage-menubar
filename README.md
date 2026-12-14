@@ -1,7 +1,21 @@
+<div align="center">
+
 # 💽 StorageMenuBar
 
-A tiny native macOS menu bar app that shows how full your Mac's internal disk
-is, as a percentage.
+**How full is your Mac? One glance at the menu bar.**
+
+[![Release](https://img.shields.io/github/v/release/baldwinsung/storage-menubar?color=2f6fde)](https://github.com/baldwinsung/storage-menubar/releases/latest)
+[![Build](https://github.com/baldwinsung/storage-menubar/actions/workflows/build.yml/badge.svg)](https://github.com/baldwinsung/storage-menubar/actions/workflows/build.yml)
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple)
+![Universal](https://img.shields.io/badge/universal-Apple%20silicon%20%2B%20Intel-555555)
+[![MIT](https://img.shields.io/badge/license-MIT-32d74b)](LICENSE)
+
+<img src="screenshots/states.svg" width="920" alt="Green drive under 80%, yellow from 80%, red from 90%, flashing red siren from 95%">
+
+</div>
+
+A tiny native macOS app that shows how full your internal disk is, as a
+percentage, and gets louder as space runs out.
 
 | Disk used | Menu bar shows |
 |---|---|
@@ -10,7 +24,13 @@ is, as a percentage.
 | 90% and over | 🔴 red drive |
 | 95% and over | 🚨 flashing red siren |
 
-The menu gives used, total and free space, and opens Storage settings.
+<div align="center">
+<img src="screenshots/storage-menubar.png" width="460" alt="Mock-up of the menu: used and free space, Copy Summary, Open Storage Settings (made-up values)">
+</div>
+
+The menu gives used, total and free space and opens Storage settings.
+**Copy Summary** (⌘C) puts a few lines on the clipboard: app and macOS version,
+percentage, used, total, free and purgeable space. No computer or user name.
 Free space counts purgeable space, as Finder does. It refreshes every minute.
 
 > ⚠️ **Disclaimer:** This software is provided "as is", without warranty of any kind. The author(s) are not liable for any damages or issues arising from the use of this software. Use at your own risk. See [LICENSE](LICENSE) for full details.

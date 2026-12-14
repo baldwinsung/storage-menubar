@@ -103,6 +103,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let p = percentOverride() { info(menu, "Preview: showing \(p)%") }
 
         menu.addItem(.separator())
+        let copy = NSMenuItem(title: "Copy Summary", action: disk == nil ? nil : #selector(copySummary), keyEquivalent: "c")
+        copy.target = self
+        menu.addItem(copy)
         let storage = NSMenuItem(title: "Open Storage Settings…", action: #selector(openStorageSettings), keyEquivalent: "s")
         storage.target = self
         menu.addItem(storage)
@@ -134,6 +137,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+    }
+
+    @objc func copySummary() {
+        guard let d = disk else { return }
+        let v = ProcessInfo.processInfo.operatingSystemVersion
+        var text = d.summary(percent: percent, app: Updater.currentDisplayVersion,
+                             os: "\(v.majorVersion).\(v.minorVersion).\(v.patchVersion)")
+        if percentOverride() != nil { text += "\nPreview: the percentage above is not the real reading" }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
     }
 
     @objc func openStorageSettings() {
