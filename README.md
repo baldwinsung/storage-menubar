@@ -29,7 +29,7 @@ percentage, and gets louder as space runs out.
 </div>
 
 The menu gives used, total and free space and opens Storage settings.
-**Copy Summary** (⌘C) puts a few lines on the clipboard: app and macOS version,
+**Help → Copy Summary** (⌘C) puts a few lines on the clipboard: app and macOS version,
 percentage, used, total, free and purgeable space. No computer or user name.
 Free space counts purgeable space, as Finder does. It refreshes every minute.
 

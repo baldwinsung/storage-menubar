@@ -103,9 +103,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let p = percentOverride() { info(menu, "Preview: showing \(p)%") }
 
         menu.addItem(.separator())
-        let copy = NSMenuItem(title: "Copy Summary", action: disk == nil ? nil : #selector(copySummary), keyEquivalent: "c")
-        copy.target = self
-        menu.addItem(copy)
         let storage = NSMenuItem(title: "Open Storage Settings…", action: #selector(openStorageSettings), keyEquivalent: "s")
         storage.target = self
         menu.addItem(storage)
@@ -127,6 +124,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let update = NSMenuItem(title: updateTitle, action: #selector(checkForUpdates), keyEquivalent: "")
         update.target = self
         helpMenu.addItem(update)
+        helpMenu.addItem(.separator())
+        let copy = NSMenuItem(title: "Copy Summary", action: disk == nil ? nil : #selector(copySummary), keyEquivalent: "c")
+        copy.target = self
+        helpMenu.addItem(copy)
         helpMenu.addItem(.separator())
         let github = NSMenuItem(title: "GitHub: baldwinsung", action: #selector(openGitHub), keyEquivalent: "")
         github.target = self
