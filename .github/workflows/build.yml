@@ -25,7 +25,7 @@ jobs:
           echo "tag=v$version.$build" >> "$GITHUB_OUTPUT"
 
       - name: Shell check
-        run: bash -n bundle.sh build.sh install.sh
+        run: bash -n bundle.sh build.sh install.sh uninstall.sh
 
       # The same fixed self-signed certificate as the other menu bar apps.
       # Without the secret (forks), sign ad-hoc.
@@ -75,13 +75,21 @@ jobs:
           shasum -a 256 StorageMenuBar.zip > StorageMenuBar.zip.sha256
           cat StorageMenuBar.zip.sha256
 
-      - name: Install test (install.sh on the built zip)
+      - name: Install and uninstall test
         run: |
-          OPEN_AS_UID=$(id -u) bash install.sh --zip dist/StorageMenuBar.zip --sha256 dist/StorageMenuBar.zip.sha256 || true
+          bash install.sh --zip dist/StorageMenuBar.zip --sha256 dist/StorageMenuBar.zip.sha256
           test -d /Applications/StorageMenuBar.app
           sleep 3
           pgrep -x StorageMenuBar   # launched and still running
-          pkill -x StorageMenuBar || true
+          /Applications/StorageMenuBar.app/Contents/MacOS/StorageMenuBar --login-item status | tee login.txt
+          grep -q 'Login: on' login.txt
+          bash uninstall.sh --dry-run --purge
+          test -d /Applications/StorageMenuBar.app
+          cp -R /Applications/StorageMenuBar.app "$RUNNER_TEMP/"
+          bash uninstall.sh --purge
+          test ! -e /Applications/StorageMenuBar.app
+          if pgrep -x StorageMenuBar; then exit 1; fi
+          "$RUNNER_TEMP/StorageMenuBar.app/Contents/MacOS/StorageMenuBar" --login-item status
 
       # Only signed builds are released; without the secret this stops at the tests.
       - name: Release
@@ -90,6 +98,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git log -1 --format='%s%n%n%b' | grep -v '^Co-Authored-By' > notes.txt
-          gh release create "${{ steps.v.outputs.tag }}" dist/StorageMenuBar.zip dist/StorageMenuBar.zip.sha256 install.sh \
+          gh release create "${{ steps.v.outputs.tag }}" dist/StorageMenuBar.zip dist/StorageMenuBar.zip.sha256 install.sh uninstall.sh \
             --target "$GITHUB_SHA" --title "StorageMenuBar ${{ steps.v.outputs.version }} (${{ steps.v.outputs.build }})" \
             --notes-file notes.txt

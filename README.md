@@ -44,11 +44,35 @@ curl -fsSL https://raw.githubusercontent.com/baldwinsung/storage-menubar/main/in
 ```
 
 Downloads the latest [release](https://github.com/baldwinsung/storage-menubar/releases),
-checks its SHA-256, installs to `/Applications` and opens it. Turn on
-**Preferences → Open at Login** to keep it there. Requires macOS 13 or later.
+checks its SHA-256, installs to `/Applications`, adds it to Open at Login and
+opens it. Requires macOS 13 or later.
 
 From source (needs `xcode-select --install`):
 `git clone https://github.com/baldwinsung/storage-menubar.git && cd storage-menubar && ./build.sh`
+
+### Options
+
+The installer adds the app to **Open at Login**; turn it off any time in the
+app's menu. Updates from the app's menu keep your choice. To install without
+changing Open at Login:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/baldwinsung/storage-menubar/main/install.sh | bash -s -- --no-login
+```
+
+## Uninstall
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/baldwinsung/storage-menubar/main/uninstall.sh | bash
+```
+
+Quits StorageMenuBar, takes it out of Open at Login and removes it.
+Your settings are kept. Add options after `bash -s --`:
+
+| Option | What it does |
+|---|---|
+| `--purge` | also removes its settings, caches and permissions |
+| `--dry-run` | shows what would be removed, changes nothing |
 
 ## See the other states
 
